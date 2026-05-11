@@ -1,0 +1,149 @@
+:root {
+    --main-red: #30c930;
+    --bg: #c0226c;
+    --card-bg: #d43b4856;
+    --text-color: #a8952c;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg);
+    color: var(--text-color);
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* --- Auth Screen Styles --- */
+.auth-container {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(rgba(0, 0, 0, 0.856), rgba(0,0,0,0.8)), url('logopic.jpeg');
+    background-size: cover;
+    background-position: center;
+}
+
+.auth-box {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    border: 1px solid #333;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.auth-logo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    border: 3px solid var(--main-red);
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background: #111;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--main-red);
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* --- Main Header --- */
+header {
+    background: var(--main-red);
+    padding: 10px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 15px;
+}
+
+.logo-text { font-size: 1.4rem; font-weight: 700; color: white; }
+
+.search-container {
+    display: flex;
+    flex: 1;
+    max-width: 500px;
+    background: white;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.search-container input { flex: 1; border: none; padding: 10px 15px; outline: none; }
+.search-container button { background: #222; color: white; border: none; padding: 0 20px; cursor: pointer; }
+
+.logout-btn {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+/* --- UI Elements --- */
+.tabs { display: flex; gap: 10px; overflow-x: auto; padding: 15px; background: #181818; }
+.tab-btn { background: #333; color: white; border: none; padding: 8px 18px; border-radius: 20px; cursor: pointer; white-space: nowrap; }
+.tab-btn:hover { background: var(--main-red); }
+
+.content { padding: 20px; max-width: 1200px; margin: 0 auto; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; }
+
+/* --- Welcome Screen --- */
+.welcome-screen { grid-column: 1 / -1; text-align: center; padding: 60px 20px; }
+.rotating-pic {
+    width: 150px; height: 150px; border-radius: 50%;
+    border: 5px solid var(--main-red);
+    animation: rotatePic 10s linear infinite;
+    object-fit: cover;
+}
+
+@keyframes rotatePic { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.welcome-text { font-size: 2.5rem; color: var(--main-red); margin-top: 20px; min-height: 50px; }
+.cursor { animation: blink 0.7s infinite; color: white; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* --- Song Cards --- */
+.song-card { background: var(--card-bg); border-radius: 12px; overflow: hidden; border: 1px solid #333; }
+.thumbnail { position: relative; width: 100%; height: 120px; }
+.thumbnail img { width: 100%; height: 100%; object-fit: cover; }
+.play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--main-red); border: none; border-radius: 50%; width: 40px; height: 40px; color: white; cursor: pointer; }
+.info { padding: 12px; }
+.name { font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; height: 40px; overflow: hidden; }
+.dl-group { display: flex; gap: 5px; }
+.dl-btn, .listen-btn { flex: 1; padding: 8px; border-radius: 5px; font-size: 0.7rem; text-decoration: none; text-align: center; font-weight: bold; border: none; cursor: pointer; }
+.dl-btn { background: var(--main-red); color: white; }
+.listen-btn { background: #444; color: white; }
+
+/* --- Player Bar --- */
+#player-strip { position: fixed; bottom: 0; width: 100%; background: #111; border-top: 2px solid var(--main-red); padding: 15px; display: none; align-items: center; z-index: 1001; }
+.player-info { flex: 1; }
+.close-player { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
